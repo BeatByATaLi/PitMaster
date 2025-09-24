@@ -1,8 +1,6 @@
 # Build/Pub artifacts
 bin/
 obj/
-publish/
-publish_*/
 # Visual Studio/VSCode
 *.user
 *.suo

@@ -1,2 +1,9 @@
 # PitMaster
-Order Stacking Software for inhouse usage.
+Order stacking desktop app for inhouse restaurant usage.
+
+## Release History
+- **v1.5.7.0** – Active stack list now orders newest forming stacks first while pushing locked stacks to the bottom; active/scheduled panels resized (2:1) and scheduled orders render in a two-column layout; watermark loads from `assets/PitStopLogo.png` when present.
+- **v1.5.6.0** – Restored active/scheduled panels after layout tweaks and bundled PitStop watermark asset.
+- **v1.5.5.0** – Added stacked watermark handling and ensured single-file publishes include assets.
+
+Publish artifacts remain under `publish_V*` folders for each build.

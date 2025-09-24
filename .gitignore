@@ -1,0 +1,15 @@
+# Build/Pub artifacts
+bin/
+obj/
+publish/
+publish_*/
+# Visual Studio/VSCode
+*.user
+*.suo
+.vs/
+# Logs
+*.log
+# App config
+config.json
+# Misc
+pit_stop_logo.png

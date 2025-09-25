@@ -120,7 +120,18 @@
                                                             Margin="8,0,0,0"
                                                             Padding="8,4"
                                                             Click="ForceLock_Click"
-                                                            Tag="{Binding Stack.Id}" />
+                                                            Tag="{Binding Stack.Id}">
+                                                        <Button.Style>
+                                                            <Style TargetType="Button">
+                                                                <Setter Property="Visibility" Value="Visible" />
+                                                                <Style.Triggers>
+                                                                    <DataTrigger Binding="{Binding IsLocked}" Value="True">
+                                                                        <Setter Property="Visibility" Value="Collapsed" />
+                                                                    </DataTrigger>
+                                                                </Style.Triggers>
+                                                            </Style>
+                                                        </Button.Style>
+                                                    </Button>
                                                 </StackPanel>
                                             </DockPanel>
 
@@ -205,6 +216,7 @@
             </Grid>
     </Grid>
 </Window>
+
 
 
 

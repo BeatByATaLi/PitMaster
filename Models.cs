@@ -113,6 +113,32 @@ namespace StackerUI
         public event PropertyChangedEventHandler? PropertyChanged;
         private void OnPropertyChanged([CallerMemberName] string? name = null)
             => PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(name));
+
+        public Order Snapshot()
+        {
+            return new Order
+            {
+                OrderId = OrderId,
+                Uuid = Uuid,
+                Restaurant = Restaurant,
+                Address = Address,
+                Postcode = Postcode,
+                City = City,
+                Corridor = Corridor,
+                Status = Status,
+                IsDelivery = IsDelivery,
+                RequestedAsap = RequestedAsap,
+                FirstSeenUtc = FirstSeenUtc,
+                ConfirmedTimeUtc = ConfirmedTimeUtc,
+                PromisedDoorTimeUtc = PromisedDoorTimeUtc,
+                DueByUtc = DueByUtc,
+                PromoteAtUtc = PromoteAtUtc,
+                StackId = StackId,
+                IsLocked = IsLocked,
+                DriverId = DriverId,
+                LockReason = LockReason
+            };
+        }
     }
 
     public sealed class Stack
@@ -170,4 +196,5 @@ namespace StackerUI
         }
     }
 }
+
 

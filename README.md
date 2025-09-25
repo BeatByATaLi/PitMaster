@@ -2,6 +2,7 @@
 Order stacking desktop app for inhouse restaurant usage.
 
 ## Release History
+- **v1.5.8.1** - Preserve order details when stacks lock and hide the Force lock button for already locked stacks; published as `publish_V1.5.8.1`.
 - **v1.5.8.0** - Hard reset to the stable v1.5.7.0 baseline; removed experimental frozen-order snapshotting.
 - **v1.5.7.1** - Committed latest publish bundle (`publish_V1.5.7.1`) containing the locked-stack ordering fix (locked stacks always last); also ensures watermark asset is included.
 - **v1.5.7.0** - Active stack list now orders newest forming stacks first while pushing locked stacks to the bottom; active/scheduled panels resized (2:1) and scheduled orders render in a two-column layout; watermark loads from assets/PitStopLogo.png when present.

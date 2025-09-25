@@ -14,7 +14,7 @@ namespace StackerUI
     {
         private readonly Config cfg;
 
-        // Stable orderId ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¾Ãƒâ€šÃ‚Â¢ live order
+        // Stable orderId -> live order
         private readonly Dictionary<string, Order> ordersByOrderId = new(StringComparer.OrdinalIgnoreCase);
         private readonly Dictionary<string, DateTime> lastSeenByOrderId = new(StringComparer.OrdinalIgnoreCase);
 
@@ -337,8 +337,11 @@ namespace StackerUI
             st.LockReason = reason;
             st.ClosedUtc = DateTime.UtcNow;
 
+            st.FrozenOrders.Clear();
+
             foreach (var o in st.Orders)
             {
+                st.FrozenOrders.Add(o.Snapshot());
                 o.IsLocked = true;
                 o.LockReason = reason;
                 o.DriverId ??= st.DriverId;
@@ -346,9 +349,7 @@ namespace StackerUI
 
             ExportOnLock(st);
         }
-
         // ---- exports ----
-
         private void ExportOnLock(Stack st)
         {
             var date = DateTime.Now.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture);
@@ -410,6 +411,7 @@ namespace StackerUI
         }
     }
 }
+
 
 
 

@@ -1,0 +1,30 @@
+{
+  "api": {
+    "base_url": "https://api.sitedish.nl/api/v1",
+    "token_path": "/token",
+    "deliveries_recent_path": "/courierDeliveries",
+    "scope": "r_delivery",
+    "client_id": "108e5003-cd52-4915-8f27-df019550251d",
+    "client_secret": "951ab91738be96faf39facc6fdf907ec4578323d2baf6198b99355a0e69f3caf",
+    "poll_seconds": 5
+  },
+  "restaurant": {
+    "name": "Groninger Friethuys",
+    "address": "Astraat 10, 9718 CR Groningen, Netherlands"
+  },
+  "drivers": [
+    { "id": "0", "name": "Issy" },
+    { "id": "1", "name": "Bart" },
+    { "id": "2", "name": "Andy" },
+    { "id": "3", "name": "Krys" },
+    { "id": "4", "name": "Driver Five" },
+    { "id": "5", "name": "Driver Six" }
+  ],
+  "stacking": {
+    "max_stack_size": 4,
+    "forming_window_minutes": 30,
+    "oldest_cap_minutes_when_multi": 20,
+    "disappearance_grace_seconds": 60,
+    "center_postcodes": [ "9711", "9712" ]
+  }
+}
